@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz 10 – Care Plan & Skills</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        body { background:#f7f9fc; font-family:Arial; }
+        .quiz-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 { text-align:center; color:#005bea; }
+        .question { margin-bottom: 20px; }
+        .btn {
+            background:#007bff;
+            color:white;
+            padding:12px 20px;
+            border-radius:6px;
+            text-decoration:none;
+            display:inline-block;
+            margin-top:20px;
+        }
+        .next-btn {
+            background:#00a86b;
+            color:white;
+            padding:12px 20px;
+            border-radius:6px;
+            text-decoration:none;
+            display:none;
+            margin-top:20px;
+        }
+        #result {
+            margin-top:20px;
+            padding:15px;
+            background:#e8f0fe;
+            border-left:6px solid #005bea;
+            border-radius:6px;
+            display:none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+    <h1>Quiz 10: Care Plan & Skills</h1>
+
+    <form id="quizForm">
+
+        <div class="question">
+            <p><strong>1. What is the purpose of a care plan?</strong></p>
+            <label><input type="radio" name="q1" value="A"> To guide all care tasks</label><br>
+            <label><input type="radio" name="q1" value="B"> To replace RN supervision</label><br>
+        </div>
+
+        <div class="question">
+            <p><strong>2. Who creates the care plan?</strong></p>
+            <label><input type="radio" name="q2" value="C"> The RN</label><br>
+            <label><input type="radio" name="q2" value="A"> The aide</label><br>
+        </div>
+
+        <div class="question">
+            <p><strong>3. What should you do if the child’s condition changes?</strong></p>
+            <label><input type="radio" name="q3" value="B"> Report to the RN immediately</label><br>
+            <label><input type="radio" name="q3" value="A"> Ignore it</label><br>
+        </div>
+
+        <div class="question">
+            <p><strong>4. Skills must be performed:</strong></p>
+            <label><input type="radio" name="q4" value="A"> Exactly as trained</label><br>
+            <label><input type="radio" name="q4" value="B"> However you prefer</label><br>
+        </div>
+
+        <div class="question">
+            <p><strong>5. What should you do if you forget a step?</strong></p>
+            <label><input type="radio" name="q5" value="D"> Stop and ask the RN</label><br>
+            <label><input type="radio" name="q5" value="A"> Guess the step</label><br>
+        </div>
+
+        <button type="button" class="btn" onclick="gradeQuiz()">Submit Quiz</button>
+    </form>
+
+    <div id="result"></div>
+
+    <a id="nextBtn" class="next-btn" href="../certificate.html">View Certificate</a>
+</div>
+
+<script>
+function gradeQuiz() {
+    let score = 0;
+
+    const answers = {
+        q1: "A",
+        q2: "C",
+        q3: "B",
+        q4: "A",
+        q5: "D"
+    };
+
+    for (let q in answers) {
+        const selected = document.querySelector(`input[name="${q}"]:checked`);
+        if (selected && selected.value === answers[q]) score++;
+    }
+
+    const result = document.getElementById("result");
+    result.style.display = "block";
+    result.innerHTML = "<h3>Your Score: " + score + "/5</h3>";
+
+    if (score >= 4) {
+        result.innerHTML += "<p style='color:green;'><strong>You passed the FINAL quiz!</strong></p>";
+        document.getElementById("nextBtn").style.display = "inline-block";
+    } else {
+        result.innerHTML += "<p style='color:red;'><strong>You need 4/5 to pass. Try again.</strong></p>";
+    }
+}
+</script>
+
+</body>
+</html>

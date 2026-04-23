@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz 7 – Medical Equipment</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        body { background:#f7f9fc; font-family:Arial; }
+        .quiz-container { max-width:800px; margin:40px auto; background:white; padding:25px; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+        h1 { text-align:center; color:#005bea; }
+        .question { margin-bottom:20px; }
+        .btn { background:#007bff; color:white; padding:12px 20px; border-radius:6px; text-decoration:none; display:inline-block; margin-top:20px; }
+        .next-btn { background:#00a86b; color:white; padding:12px 20px; border-radius:6px; text-decoration:none; display:none; margin-top:20px; }
+        #result { margin-top:20px; padding:15px; background:#e8f0fe; border-left:6px solid #005bea; border-radius:6px; display:none; }
+    </style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+    <h1>Quiz 7: Medical Equipment</h1>
+
+    <form id="quizForm">
+
+        <div class="question">
+            <p><strong>1. What should you check before giving oxygen?</strong></p>
+            <label><input type="radio" name="q1" value="A"> Flow rate</label><br>
+            <label><input type="radio" name="q1" value="B"> Color of tubing</label><br>
+        </div>
+
+        <div class="question">
+            <p><strong>2. How long should suctioning last?</strong></p>
+            <label><input type="radio" name="q2" value="C"> 5–10 seconds</label><br>
+            <label><input type="radio" name="q2" value="A"> 1 minute</label><br>
+        </div>
+
+        <div class="question">
+            <p><strong>3. What is a danger sign during suctioning?</strong></p>
+            <label><input type="radio" name="q3" value="B"> Low oxygen</label><br>
+            <label><input type="radio" name="q3" value="A"> Calm breathing</label><br>
+        </div>
+
+        <div class="question">
+            <p><strong>4. What should you do for trach care?</strong></p>
+            <label><input type="radio" name="q4" value="A"> Keep airway clear</label><br>
+            <label><input type="radio" name="q4" value="B"> Ignore secretions</label><br>
+        </div>
+
+        <div class="question">
+            <p><strong>5. If a trach comes out, what should you do?</strong></p>
+            <label><input type="radio" name="q5" value="D"> Follow emergency steps & call 911</label><br>
+            <label><input type="radio" name="q5" value="A"> Wait and see</label><br>
+        </div>
+
+        <button type="button" class="btn" onclick="gradeQuiz()">Submit Quiz</button>
+    </form>
+
+    <div id="result"></div>
+
+    <a id="nextBtn" class="next-btn" href="../modules/module8/index.html">Go to Module 8</a>
+</div>
+
+<script>
+function gradeQuiz() {
+    let score = 0;
+
+    const answers = { q1:"A", q2:"C", q3:"B", q4:"A", q5:"D" };
+
+    for (let q in answers) {
+        const selected = document.querySelector(`input[name="${q}"]:checked`);
+        if (selected && selected.value === answers[q]) score++;
+    }
+
+    const result = document.getElementById("result");
+    result.style.display = "block";
+    result.innerHTML = "<h3>Your Score: "+score+"/5</h3>";
+
+    if (score >= 4) {
+        result.innerHTML += "<p style='color:green;'><strong>You passed!</strong></p>";
+        document.getElementById("nextBtn").style.display = "inline-block";
+    } else {
+        result.innerHTML += "<p style='color:red;'><strong>You need 4/5 to pass.</strong></p>";
+    }
+}
+</script>
+
+</body>
+</html>
